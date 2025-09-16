@@ -1,0 +1,80 @@
+1.Create a Student class with properties name and roll. Use a constructor to initialize these values and add a method displayInfo() to print them. Create one student object and display the details.
+class Student {
+  String name;
+  int roll;
+
+  // Constructor
+  Student(this.name, this.roll);
+
+  // Method to display info
+  void displayInfo() {
+    print("Name: $name, Roll: $roll");
+  }
+}
+
+void main() {
+  // Creating a Student object
+  Student s1 = Student("Arif", 101);
+  s1.displayInfo();   // Output: Name: Arif, Roll: 101
+}
+
+2.Create a Person class with a property name. Then create a Teacher class that inherits from Person and adds a property subject. Initialize a teacher object and print both the name and subject.
+class Person {
+  String name;
+
+  Person(this.name);
+}
+
+class Teacher extends Person {
+  String subject;
+
+  Teacher(String name, this.subject) : super(name);
+
+  void displayTeacher() {
+    print("Name: $name, Subject: $subject");
+  }
+}
+
+void main() {
+  Teacher t1 = Teacher("Rahman", "Mathematics");
+  t1.displayTeacher(); // Output: Name: Rahman, Subject: Mathematics
+}
+1.	3.Create an abstract class named Shape with an abstract method area(). You have to create set and get method  to access the area(). Then create one subclass Circle with property radius that implements the area() method. Finally, create one circle object and print its area.
+
+// Abstract class
+abstract class Shape {
+  double? _area;
+
+  // Abstract method
+  double area();
+
+  // Setter
+  void setArea(double value) {
+    _area = value;
+  }
+
+  // Getter
+  double? getArea() {
+    return _area;
+  }
+}
+
+// Subclass Circle
+class Circle extends Shape {
+  double radius;
+
+  Circle(this.radius);
+
+  @override
+  double area() {
+    double result = 3.1416 * radius * radius;
+    setArea(result); // store area using setter
+    return result;
+  }
+}
+
+void main() {
+  Circle c1 = Circle(5);
+  c1.area();  
+  print("Circle Area: ${c1.getArea()}"); // Output: Circle Area: 78.54
+}
